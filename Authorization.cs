@@ -1,8 +1,11 @@
-﻿using System;
+﻿using music_shop.Tables;
+using MySql.Data.MySqlClient;
+using System;
+using System.Data;
 using System.Drawing;
 using System.Security.Cryptography;
 using System.Windows.Forms;
-using MySql.Data.MySqlClient;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace music_shop
 {
@@ -10,7 +13,7 @@ namespace music_shop
     {
         int index = 0;
         Image[] images;
-        private string[] textCaptcha = {"28iW", "k4ez", "e5Hb", "Gne3", "jD7a" };
+        string[] textCaptcha = {"28iW", "k4ez", "e5Hb", "Gne3", "jD7a" };
         int failCount = 0;
 
         public Authorization()
@@ -42,24 +45,51 @@ namespace music_shop
 
                 this.Close();
             }
+
+            LoadUsers();
         }
 
+        private void LoadUsers()
+        {
+            DBUser.UserView();
+
+            comboBox1.DataSource = DBUser.dtUser;
+            comboBox1.DisplayMember = "ФИО";
+            comboBox1.ValueMember = "Логин";
+            
+            comboBox1.SelectedIndex = -1;
+        }
         private void button1_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(textBox1.Text) ||
+            if (comboBox1.SelectedIndex == -1 ||
                 string.IsNullOrWhiteSpace(textBox2.Text))
             {
                 MessageBox.Show("Введите логин и пароль!");
                 return;
             }
 
+            if (groupBox1.Visible && failCount == 1)
+            {
+                if (textBox3.Text != textCaptcha[index])
+                {
+                    MessageBox.Show(
+                        "Неверно введена CAPTCHA!",
+                        "Ошибка",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    BlockFor10Seconds();
+                    ShowCaptcha(index);
+                    return;
+                }
+            }
+
             DBAuthorization.Authorization(
-                textBox1.Text.Trim(),
+                comboBox1.SelectedValue.ToString(),
                 textBox2.Text);
 
             if (DBAuthorization.role != null)
             {
-                DBAuthorization.fio = DBAuthorization.AuthName(textBox1.Text.Trim());
+                DBAuthorization.fio = DBAuthorization.AuthName(comboBox1.SelectedValue.ToString());
 
                 MessageBox.Show(
                     $"Добро пожаловать, {DBAuthorization.role} {DBAuthorization.fio}!",
@@ -93,7 +123,7 @@ namespace music_shop
 
                 this.Show();
 
-                textBox1.Clear();
+                comboBox1.SelectedIndex = -1;
                 textBox2.Clear();
                 textBox3.Clear();
                 groupBox1.Visible = false;
@@ -141,7 +171,7 @@ namespace music_shop
 
         private void BlockFor10Seconds()
         {
-            textBox1.Enabled = false;
+            comboBox1.Enabled = false;
             textBox2.Enabled = false;
             textBox3.Enabled = false;
             button3.Enabled = false;
@@ -171,7 +201,7 @@ namespace music_shop
         private void timer1_Tick(object sender, EventArgs e)
         {
             timer1.Stop();
-            textBox1.Enabled = true;
+            comboBox1.Enabled = true;
             textBox2.Enabled = true;
             textBox3.Enabled = true;
             button1.Enabled = true;
