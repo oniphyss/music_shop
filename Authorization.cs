@@ -10,7 +10,7 @@ namespace music_shop
     {
         int index = 0;
         Image[] images;
-        string[] textCaptcha = {"28iW", "k4ez", "e5Hb", "Gne3", "jD7a" };
+        private string[] textCaptcha = {"28iW", "k4ez", "e5Hb", "Gne3", "jD7a" };
         int failCount = 0;
 
         public Authorization()
@@ -46,21 +46,6 @@ namespace music_shop
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (groupBox1.Visible)
-            {
-                if (textBox3.Text != textCaptcha[index])
-                {
-                    MessageBox.Show(
-                        "Неверно введена CAPTCHA!",
-                        "Ошибка",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
-                    ShowCaptcha(index);
-                    return;
-                }
-            }
-
             if (string.IsNullOrWhiteSpace(textBox1.Text) ||
                 string.IsNullOrWhiteSpace(textBox2.Text))
             {
@@ -125,7 +110,7 @@ namespace music_shop
 
                     groupBox1.Visible = true;
                     ShowCaptcha(index);
-                }
+                } 
                 else
                 {
                     MessageBox.Show(
@@ -135,6 +120,7 @@ namespace music_shop
                         MessageBoxIcon.Warning);
 
                     ShowCaptcha(index);
+                    BlockFor10Seconds();
                 }
             }
         }
@@ -153,6 +139,17 @@ namespace music_shop
             }
         }
 
+        private void BlockFor10Seconds()
+        {
+            textBox1.Enabled = false;
+            textBox2.Enabled = false;
+            textBox3.Enabled = false;
+            button3.Enabled = false;
+            button2.Enabled = false;
+            button1.Enabled = false;
+            timer1.Start();
+        }
+
         private void ShowCaptcha(int i)
         {
             groupBox1.Visible = true;
@@ -168,6 +165,18 @@ namespace music_shop
 
         private void button3_Click(object sender, EventArgs e)
         {
+            ShowCaptcha(index);
+        }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            timer1.Stop();
+            textBox1.Enabled = true;
+            textBox2.Enabled = true;
+            textBox3.Enabled = true;
+            button1.Enabled = true;
+            button2.Enabled = true;
+            button3.Enabled = true;
             ShowCaptcha(index);
         }
     }
