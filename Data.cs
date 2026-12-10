@@ -9,6 +9,7 @@ namespace music_shop
 {
     static class Data
     {
+        // комментарий
         public static string host = ConfigurationManager.AppSettings["host"];
         public static string database = ConfigurationManager.AppSettings["database"];
         public static string uid = ConfigurationManager.AppSettings["uid"];
