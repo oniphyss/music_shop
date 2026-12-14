@@ -10,10 +10,10 @@ namespace music_shop
     static class Data
     {
         // комментарий
-        public static string host = ConfigurationManager.AppSettings["host"];
-        public static string database = ConfigurationManager.AppSettings["database"];
-        public static string uid = ConfigurationManager.AppSettings["uid"];
-        public static string pwd = ConfigurationManager.AppSettings["pwd"];
+        public static string host = Properties.Settings.Default.Server;
+        public static string database = "musicshopdb";
+        public static string uid = Properties.Settings.Default.Uid;
+        public static string pwd = Properties.Settings.Default.Pwd;
 
         static public string login, password;
         static public string id;

@@ -9,7 +9,6 @@ namespace music_shop
 {
     public partial class Users : Form
     {
-        string conStr = $"server={Data.host};uid={Data.uid};pwd={Data.pwd};database={Data.database};";
         private int? currentUserId = null;
         public Users()
         {

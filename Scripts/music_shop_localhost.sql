@@ -1,6 +1,6 @@
-drop database if exists db21;
-create database db21;
-use db21;
+drop database if exists musicshopdb;
+create database musicshopdb;
+use musicshopdb;
 
 create table `role`
 (

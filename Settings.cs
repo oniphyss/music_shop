@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -28,9 +30,13 @@ namespace music_shop
 
                 if (DBConnection.ConnectDB())
                 {
+                    Properties.Settings.Default.Server = txtServer.Text;
+                    Properties.Settings.Default.Uid = txtUser.Text;
+                    Properties.Settings.Default.Pwd = txtPassword.Text;
+                    Properties.Settings.Default.Save();
                     MessageBox.Show("Подключение к базе данных успешно установлено!",
-                        "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    this.Close();
+                            "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        this.Close();
                 }
                 else if (DBConnection.TestServerConnection())
                 {
@@ -55,6 +61,13 @@ namespace music_shop
         private void button2_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
+        }
+
+        private void Settings_Load(object sender, EventArgs e)
+        {
+            txtServer.Text = Properties.Settings.Default.Server;
+            txtUser.Text = Properties.Settings.Default.Uid;
+            txtPassword.Text = Properties.Settings.Default.Pwd;
         }
     }
 }

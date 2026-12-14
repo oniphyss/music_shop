@@ -159,7 +159,7 @@ namespace music_shop
             if (!File.Exists(sqlScriptPath))
                 throw new FileNotFoundException("SQL-скрипт структуры БД не найден.", sqlScriptPath);
 
-            string serverConStr = $"server={Data.host};uid={Data.uid};pwd={Data.pwd};";
+            string serverConStr = DBConnection.serverConStr;
             string scriptText = File.ReadAllText(sqlScriptPath, Encoding.UTF8);
 
             using (var con = new MySqlConnection(serverConStr))
