@@ -38,12 +38,14 @@ namespace music_shop
             if (!DBConnection.ConnectDB())
             {
                 MessageBox.Show(
-                    "Не удалось подключиться к базе данных.",
-                    "Ошибка подключения",
+                    "База данных не найдена или недоступна. Проверьте настройки подключения. " +
+                    "После настройки вы сможете войти под администратором (admin) для восстановления БД.",
+                    "База данных не найдена",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    MessageBoxIcon.Warning);
 
-                this.Close();
+                Settings settingsForm = new Settings();
+                settingsForm.ShowDialog();
             }
 
             LoadUsers();

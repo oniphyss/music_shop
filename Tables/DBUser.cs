@@ -17,9 +17,11 @@ namespace music_shop.Tables
 
         public static void UserView()
         {
-            try
+            if (DBConnection.ConnectDB())
             {
-                DBConnection.cmd.CommandText = @"
+                try
+                {
+                    DBConnection.cmd.CommandText = @"
                     SELECT 
                         u.UserID AS `ID`,
                         CONCAT(u.UserSurname, ' ', u.UserName, ' ', u.UserPatronymic) AS `ФИО`,
@@ -30,20 +32,30 @@ namespace music_shop.Tables
                     INNER JOIN `role` r ON r.RoleID = u.UserRole
                     ORDER BY u.UserID;";
 
-                DBConnection.da.Fill(dtUser);
+                    DBConnection.da.Fill(dtUser);
 
+                    DataRow admin = dtUser.NewRow();
+                    admin["Логин"] = "admin";
+                    admin["ФИО"] = "Системный администратор";
+                    dtUser.Rows.InsertAt(admin, 0);
+                }
+                catch
+                {
+                    MessageBox.Show(
+                        "Ошибка при загрузке пользователей.",
+                        "Ошибка загрузки",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                dtUser.Columns.Add("Логин");
+                dtUser.Columns.Add("ФИО");
                 DataRow admin = dtUser.NewRow();
                 admin["Логин"] = "admin";
                 admin["ФИО"] = "Системный администратор";
                 dtUser.Rows.InsertAt(admin, 0);
-            }
-            catch
-            {
-                MessageBox.Show(
-                    "Ошибка при загрузке пользователей.",
-                    "Ошибка загрузки",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
             }
         }
 

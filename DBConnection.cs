@@ -11,10 +11,18 @@ namespace music_shop
     internal class DBConnection
     {
         public static string conStr;
+        public static string serverConStr;
 
-        public static void setConnectionStr()
+        public static void setConnectionStr(
+            //string server = "localhost",
+            //string user = "root",
+            //string password = "root")
+            string server = "10.207.106.12",
+            string user = "user21",
+            string password = "ve38")
         {
-            conStr = $"server={Data.host};uid={Data.uid};pwd={Data.pwd};database={Data.database};";
+            conStr = $"server={server};uid={user};pwd={password};database=musicshopdb;";
+            serverConStr = $"server={server};uid={user};pwd={password}";
         }
 
         public static MySqlConnection con;
@@ -32,6 +40,22 @@ namespace music_shop
                 cmd.Connection = con;
                 da = new MySqlDataAdapter(cmd);
                 return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static bool TestServerConnection()
+        {
+            try
+            {
+                using (MySqlConnection tempCon = new MySqlConnection(serverConStr))
+                {
+                    tempCon.Open();
+                    return true;
+                }
             }
             catch
             {
