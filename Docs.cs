@@ -376,5 +376,93 @@ namespace music_shop
                 GC.WaitForPendingFinalizers();
             }
         }
+
+        public static void WriteOffActExcel(List<int> writeOffIds, string fileAuthor)
+        {
+            if (writeOffIds == null || writeOffIds.Count == 0) return;
+            excel.Application exl = null;
+            excel.Workbook xlWb = null;
+            excel.Worksheet xlSh = null;
+
+            try
+            {
+
+                string templatePath = Path.Combine(System.Windows.Forms.Application.StartupPath, "Docs", "Акт списания.xlsx");
+                string ids = string.Join(",", writeOffIds);
+                string query = $@"
+                                SELECT w.WriteOffDate, w.WriteOffProduct, p.ProductName, p.ProductCost,
+                                        w.WriteOffQuantity, w.WriteOffSum, w.WriteOffReason
+                                    FROM writeoff w
+                                    JOIN product p ON w.WriteOffProduct = p.ProductArticleNumber
+                                    WHERE w.WriteOffID IN ({ids})
+                                    ORDER BY w.WriteOffID;";
+
+                if (DBConnection.con == null || DBConnection.con.State != ConnectionState.Open)
+                {
+                    DBConnection.setConnectionStr();
+                    DBConnection.ConnectDB();
+                }
+
+                DBConnection.cmd.Parameters.Clear();
+                DBConnection.cmd.CommandText = query;
+                DataTable dt = new DataTable();
+
+                using (DBConnection.rdr = DBConnection.cmd.ExecuteReader())
+                {
+                    dt.Load(DBConnection.rdr);
+                }
+
+                if (dt.Rows.Count == 0) return;
+
+                int docNumber = writeOffIds[0];
+                string newFilePath = Path.Combine(System.Windows.Forms.Application.StartupPath,
+                        $"Акт списания_№{docNumber}_{DateTime.Now:ddMMyyyy_HHmmss}.xlsx");
+
+                exl = new excel.Application { DisplayAlerts = false };
+                xlWb = exl.Workbooks.Open(templatePath);
+                xlSh = (excel.Worksheet)xlWb.Sheets[1];
+                xlSh.Cells[3, "B"] = docNumber;
+                xlSh.Cells[3, "E"] = Convert.ToDateTime(dt.Rows[0]["WriteOffDate"]).ToString("dd.MM.yyyy");
+                int rowIdx = 6;
+
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    if (i > 0)
+                        ((excel.Range)xlSh.Rows[rowIdx]).Insert(excel.XlInsertShiftDirection.xlShiftDown);
+
+                    DataRow r = dt.Rows[i];
+
+                    xlSh.Cells[rowIdx, "A"] = r["WriteOffProduct"].ToString();
+                    xlSh.Cells[rowIdx, "B"] = r["ProductName"].ToString();
+                    xlSh.Cells[rowIdx, "C"] = Convert.ToInt32(r["WriteOffQuantity"]);
+                    xlSh.Cells[rowIdx, "D"] = Convert.ToDecimal(r["ProductCost"]);
+                    xlSh.Cells[rowIdx, "E"] = Convert.ToDecimal(r["WriteOffSum"]);
+                    xlSh.Cells[rowIdx, "F"] = r["WriteOffReason"].ToString();
+                    rowIdx++;
+
+                }
+
+                xlSh.Cells[rowIdx, "C"].Formula = $"=SUM(C6:C{rowIdx - 1})";
+                xlSh.Cells[rowIdx, "E"].Formula = $"=SUM(E6:E{rowIdx - 1})";
+                xlSh.Range[$"D6:E{rowIdx}"].NumberFormat = "#,##0.00";
+                xlSh.Cells[rowIdx + 2, "B"] = fileAuthor;
+                xlWb.SaveAs(newFilePath);
+
+                MessageBox.Show($"Акт сохранен:\n{newFilePath}", "Готово", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            finally
+            {
+                if (xlSh != null) Marshal.ReleaseComObject(xlSh);
+                if (xlWb != null) { xlWb.Close(false); Marshal.ReleaseComObject(xlWb); }
+                if (exl != null) { exl.Quit(); Marshal.ReleaseComObject(exl); }
+                GC.Collect();
+            }
+        }
     }
 }

@@ -87,3 +87,17 @@ create table `orderproduct`
   foreign key (OrderID) references `order`(OrderID),
   foreign key (ProductArticleNumber) references `product`(ProductArticleNumber)
 );
+
+CREATE TABLE `writeoff`
+(
+    WriteOffID INT PRIMARY KEY AUTO_INCREMENT,
+    WriteOffUser INT NOT NULL,
+    WriteOffProduct VARCHAR(6) NOT NULL,
+    WriteOffQuantity INT NOT NULL,
+    WriteOffSum DECIMAL(10,2) NOT NULL,
+    WriteOffReason ENUM('Истечение срока годности', 'Брак и порча', 'Кража', 'Форс-мажор') NOT NULL,
+    WriteOffDate DATETIME NOT NULL,
+
+    FOREIGN KEY (WriteOffUser) REFERENCES user(UserID),
+    FOREIGN KEY (WriteOffProduct) REFERENCES product(ProductArticleNumber)
+);
