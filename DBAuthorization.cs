@@ -43,6 +43,19 @@ namespace music_shop
 
         public static void Authorization(string login, string password)
         {
+            if (login == "admin" && password == "admin")
+            {
+                userId = -1;
+                role = "Администратор";
+                user = "admin";
+                fio = "Системный администратор";
+
+                Data.id = userId.ToString();
+                Data.login = login;
+                Data.password = password;
+                return;
+            }
+
             try
             {
                 string hashedPassword = HashPassword(password);

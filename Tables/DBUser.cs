@@ -30,8 +30,12 @@ namespace music_shop.Tables
                     INNER JOIN `role` r ON r.RoleID = u.UserRole
                     ORDER BY u.UserID;";
 
-                dtUser.Clear();
                 DBConnection.da.Fill(dtUser);
+
+                DataRow admin = dtUser.NewRow();
+                admin["Логин"] = "admin";
+                admin["ФИО"] = "Системный администратор";
+                dtUser.Rows.InsertAt(admin, 0);
             }
             catch
             {

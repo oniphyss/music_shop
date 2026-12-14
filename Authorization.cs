@@ -89,7 +89,10 @@ namespace music_shop
 
             if (DBAuthorization.role != null)
             {
-                DBAuthorization.fio = DBAuthorization.AuthName(comboBox1.SelectedValue.ToString());
+                if (DBAuthorization.userId != -1)
+                {
+                    DBAuthorization.fio = DBAuthorization.AuthName(comboBox1.SelectedValue.ToString());
+                }
 
                 MessageBox.Show(
                     $"Добро пожаловать, {DBAuthorization.role} {DBAuthorization.fio}!",

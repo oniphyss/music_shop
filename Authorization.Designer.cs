@@ -184,6 +184,8 @@
             this.comboBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.IntegralHeight = false;
+            this.comboBox1.Items.AddRange(new object[] {
+            "Системный администратор"});
             this.comboBox1.Location = new System.Drawing.Point(12, 120);
             this.comboBox1.MaxDropDownItems = 7;
             this.comboBox1.Name = "comboBox1";
