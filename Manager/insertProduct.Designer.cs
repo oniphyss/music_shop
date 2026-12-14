@@ -289,6 +289,11 @@
             // 
             this.numericUpDown1.Font = new System.Drawing.Font("Franklin Gothic Medium", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.numericUpDown1.Location = new System.Drawing.Point(557, 196);
+            this.numericUpDown1.Maximum = new decimal(new int[] {
+            1500,
+            0,
+            0,
+            0});
             this.numericUpDown1.Name = "numericUpDown1";
             this.numericUpDown1.Size = new System.Drawing.Size(67, 29);
             this.numericUpDown1.TabIndex = 51;

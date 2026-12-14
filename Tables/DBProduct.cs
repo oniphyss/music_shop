@@ -149,19 +149,23 @@ namespace music_shop.Tables
             }
         }
 
-        private int CalculateDiscount(int qty)
+        private static int CalculateDiscount(int qty)
         {
-            if (qty > 200)
+            if (qty > 1000)
             {
-                return 10
+                return 20;
             }
             else if (qty > 500)
             {
-                return 15
+                return 15;
             }
-            else if (qty > 1000)
+            else if (qty > 200)
             {
-                return 20
+                return 10;
+            }
+            else
+            {
+                return 0;
             }
         }
 
@@ -180,6 +184,7 @@ namespace music_shop.Tables
                 article = article.Trim();
                 name = name.Trim();
                 description = description.Trim();
+                int discount = CalculateDiscount(qty);
 
                 DBConnection.cmd.CommandText =
                     $@"SELECT COUNT(*) FROM product
@@ -206,13 +211,14 @@ namespace music_shop.Tables
                 sql =
                     $@"INSERT INTO product
                        (ProductArticleNumber, ProductName, ProductCost,
-                        ProductQuantityInStock, ProductDescription,
+                        ProductQuantityInStock, ProductDiscount, ProductDescription,
                         ProductCategory, ProductSupplier, ProductPhoto)
                        VALUES
                        ('{article.Replace("'", "''")}',
                         '{name.Replace("'", "''")}',
                         '{price.ToString(System.Globalization.CultureInfo.InvariantCulture)}',
                         '{qty}',
+                        '{discount}',
                         '{description.Replace("'", "''")}',
                         '{categoryId}',
                         '{supplierId}',
@@ -267,6 +273,7 @@ namespace music_shop.Tables
                 article = article.Trim();
                 name = name.Trim();
                 description = description.Trim();
+                int discount = CalculateDiscount(qty);
                 string photoValue = string.IsNullOrWhiteSpace(photo)
                     ? "NULL"
                     : $"'{photo.Replace("'", "''")}'";
@@ -276,6 +283,7 @@ namespace music_shop.Tables
                        SET ProductName = '{name.Replace("'", "''")}',
                            ProductCost = '{price.ToString(System.Globalization.CultureInfo.InvariantCulture)}',
                            ProductQuantityInStock = '{qty}',
+                           ProductDiscount = '{discount}',
                            ProductDescription = '{description.Replace("'", "''")}',
                            ProductCategory = '{categoryId}',
                            ProductSupplier = '{supplierId}',
