@@ -52,5 +52,13 @@ namespace music_shop
             s.ShowDialog();
             this.Show();
         }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            WriteOff wo = new WriteOff();
+            this.Hide();
+            wo.ShowDialog();
+            this.Show(); 
+        }
     }
 }

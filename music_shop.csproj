@@ -193,6 +193,7 @@
     <Compile Include="Tables\DBProduct.cs" />
     <Compile Include="Tables\DBSupplier.cs" />
     <Compile Include="Tables\DBUser.cs" />
+    <Compile Include="Tables\DBWriteOff.cs" />
     <EmbeddedResource Include="Admin\adminMenu.resx">
       <DependentUpon>adminMenu.cs</DependentUpon>
     </EmbeddedResource>
@@ -247,7 +248,9 @@
     <EmbeddedResource Include="Settings.resx">
       <DependentUpon>Settings.cs</DependentUpon>
     </EmbeddedResource>
-    <None Include="Docs\Акт списания.xlsx" />
+    <None Include="Docs\Акт списания.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="Docs\Отчет по заказам.xlsx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
