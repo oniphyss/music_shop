@@ -148,6 +148,23 @@ namespace music_shop.Tables
                 return null;
             }
         }
+
+        private int CalculateDiscount(int qty)
+        {
+            if (qty > 200)
+            {
+                return 10
+            }
+            else if (qty > 500)
+            {
+                return 15
+            }
+            else if (qty > 1000)
+            {
+                return 20
+            }
+        }
+
         public static bool AddProduct(
             string article,
             string name,
