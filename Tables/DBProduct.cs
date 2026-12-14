@@ -22,15 +22,22 @@ namespace music_shop.Tables
         {
             try
             {
-                sql = @"
-                    SELECT 
-                        p.ProductPhoto,
+                sql = @"SELECT 
                         p.ProductArticleNumber AS `Артикул`,
-                        p.ProductName AS `Наименование`,
-                        c.CategoryName AS `Категория`,
-                        s.SupplierName AS `Поставщик`,
-                        p.ProductCost AS `Цена`,
-                        p.ProductQuantityInStock AS `На складе`
+                        p.ProductPhoto,
+                        p.ProductQuantityInStock AS `На складе`,
+                        CONCAT(
+                            p.ProductName, ' | ', p.ProductArticleNumber, '\n',
+                            'Описание товара: ', IFNULL(p.ProductDescription, '—'), '\n',
+                            'Производитель: ', IFNULL(s.SupplierName, '—'), '\n',
+                            'Цена: ', p.ProductCost, ' руб.',
+                            IF(p.ProductDiscount IS NOT NULL AND p.ProductDiscount > 0, 
+                               CONCAT(' (со скидкой: ', ROUND(p.ProductCost * (1 - p.ProductDiscount / 100.0), 2), ' руб.)'), 
+                               '')
+                        ) AS `Описание товара`,
+                        IF(p.ProductDiscount IS NOT NULL AND p.ProductDiscount > 0, 
+                           CONCAT('Скидка\n', p.ProductDiscount, '%'), 
+                           'Без скидки') AS `Размер скидки`
                     FROM product p
                     LEFT JOIN category c ON c.CategoryID = p.ProductCategory
                     LEFT JOIN supplier s ON s.SupplierID = p.ProductSupplier";

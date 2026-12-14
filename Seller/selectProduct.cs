@@ -49,6 +49,7 @@ namespace music_shop
 
             dataGridView1.Columns["Артикул"].Visible = false;
             dataGridView1.Columns["ProductPhoto"].Visible = false;
+            dataGridView1.Columns["На складе"].Visible = false;
 
             foreach (DataGridViewColumn col in dataGridView1.Columns)
                 col.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -61,6 +62,14 @@ namespace music_shop
                 dataGridView1.Columns.Insert(0, imageColumn);
                 dataGridView1.Columns["Фото"].Width = 50;
             }
+
+            dataGridView1.Columns["Фото"].Width = 90;
+            dataGridView1.Columns["Описание товара"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridView1.Columns["Описание товара"].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
+            dataGridView1.Columns["Размер скидки"].Width = 100;
+            dataGridView1.Columns["Размер скидки"].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dataGridView1.Columns["Размер скидки"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
             dataGridView1.RowTemplate.Height = 86;
 
